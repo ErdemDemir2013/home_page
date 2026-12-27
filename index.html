@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erdem_GX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root { --gece:#0a0f36; --lacivert:#10235f; --kehribar:#ffc35c; --bulut:#f4f9fd; }
+* { box-sizing:border-box; margin:0; }
+html { scroll-behavior:smooth; background:var(--gece); }
+body {
+  font:400 1.125rem/1.6 Overpass, "Segoe UI", sans-serif; color:var(--bulut); overflow-x:hidden;
+  /* Gökyüzü sayfanın kendisinde: 3D açılmasa da yükseliş hissi ve okunurluk kalır. */
+  background:linear-gradient(#cfe8f7 0, #94c3e8 15%, #2f5dae 27%, #1b2f7e 48%, #121a52 74%, var(--gece) 100%);
+}
+#sahne { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+header, main { position:relative; }
+header { position:absolute; z-index:1; inset:0 0 auto; padding:1.5rem 6vw; display:flex; justify-content:flex-end; gap:1.75rem; }
+header a { color:var(--lacivert); font-weight:600; text-underline-offset:.3em; text-decoration:none; }
+header a:hover { text-decoration:underline; }
+section { min-height:150vh; padding:0 6vw; display:flex; align-items:center; }
+.giris, .son { min-height:100vh; }
+.giris { color:var(--lacivert); }
+.metin { max-width:30rem; }
+.sag { justify-content:flex-end; }
+h1 { font-size:clamp(3.4rem, 10vw, 8.5rem); font-weight:800; line-height:.95; letter-spacing:-.05em; }
+h2 { font-size:clamp(2.6rem, 5.5vw, 4.75rem); font-weight:800; line-height:1; letter-spacing:-.035em; }
+.ozet { font-size:1.4rem; line-height:1.4; margin-top:1.25rem; max-width:26rem; }
+p + p { margin-top:1rem; }
+.dugmeler { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem; }
+.dugme { padding:.8rem 1.35rem .7rem; border-radius:.5rem; font-weight:600; text-decoration:none; color:inherit; border:2px solid currentColor; }
+.dugme.ana { background:var(--kehribar); border-color:var(--kehribar); color:var(--gece); }
+.giris .ana { background:var(--lacivert); border-color:var(--lacivert); color:#fff; }
+.dugme:hover { text-decoration:underline; text-underline-offset:.25em; }
+a:focus-visible { outline:3px solid var(--kehribar); outline-offset:4px; }
+.giris a:focus-visible, header a:focus-visible { outline-color:var(--lacivert); }
+@media (max-aspect-ratio:4/5) {
+  body { background:linear-gradient(#cfe8f7 0, #a9d0ee 23%, #2f5dae 33%, #1b2f7e 50%, #121a52 75%, var(--gece) 100%); }
+  section, .giris, .son { min-height:100vh; min-height:100svh; align-items:flex-end; justify-content:flex-start; padding-bottom:9vh; }
+  .ozet { font-size:1.2rem; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="sahne" aria-hidden="true"></canvas>
+
+<header>
+  <a href="#study-flight">Study Flight</a>
+  <a href="#orion">Orion AI</a>
+</header>
+
+<main>
+  <section class="giris">
+    <div class="metin">
+      <h1>erdem_GX</h1>
+      <p class="ozet">Çalışmayı uçuşa, terminali sohbete çeviren yazılımlar.</p>
+      <div class="dugmeler"><a class="dugme ana" href="#study-flight">Projeleri gör</a></div>
+    </div>
+  </section>
+
+  <section id="study-flight">
+    <div class="metin">
+      <h2>Study Flight</h2>
+      <p class="ozet">Çalışma süreni bir uçuşa dönüştüren odak zamanlayıcısı.</p>
+      <p>Haritadan bir uçuş seç; uçuşun süresi çalışma süren olsun. Sen odaklanırken uçağın varış noktasına ilerler, süre bitince iniş yaparsın.</p>
+      <div class="dugmeler">
+        <a class="dugme ana" href="https://erdemdemir2013.github.io/study-flight/">Siteyi aç</a>
+        <a class="dugme" href="https://github.com/ErdemDemir2013/study-flight">GitHub'da incele</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="orion" class="sag">
+    <div class="metin">
+      <h2>Orion AI</h2>
+      <p class="ozet">Kendi bilgisayarında çalışan yapay zekâ sohbet asistanı.</p>
+      <p>Terminalden sorarsın, Ollama üzerindeki yerel model cevaplar. Ücretli API anahtarı istemez, konuşmaların bilgisayarında kalır.</p>
+      <div class="dugmeler">
+        <a class="dugme ana" href="https://github.com/ErdemDemir2013/orion-ai">GitHub'da incele</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="son">
+    <div class="metin">
+      <h2>Kodlar GitHub'da</h2>
+      <p class="ozet">Projeleri incele, indir, kendi bilgisayarında dene.</p>
+      <div class="dugmeler"><a class="dugme ana" href="https://github.com/ErdemDemir2013">GitHub profilini aç</a></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('sahne');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true }); }
+catch { canvas.remove(); }
+if (renderer) baslat();
+
+function baslat() {
+  const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, .1, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7fa9dc, 2.1));
+  const gunes = new THREE.DirectionalLight(0xffe2b0, 2.2);
+  gunes.position.set(-6, 8, 7);
+  scene.add(gunes);
+
+  // Tekrarlanabilir rastgelelik: her açılışta aynı gökyüzü.
+  let tohum = 7;
+  const r = (a = 0, b = 1) => { tohum = (tohum * 16807) % 2147483647; return a + (b - a) * tohum / 2147483647; };
+
+  const nc = document.createElement('canvas'); nc.width = nc.height = 64;
+  const nx = nc.getContext('2d');
+  nx.fillStyle = '#fff'; nx.beginPath(); nx.arc(32, 32, 28, 0, 7); nx.fill();
+  const nokta = new THREE.CanvasTexture(nc);
+  const pc = document.createElement('canvas'); pc.width = pc.height = 128;
+  const px = pc.getContext('2d');
+  const g = px.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.18, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  px.fillStyle = g; px.fillRect(0, 0, 128, 128);
+  const parilti = new THREE.CanvasTexture(pc);
+
+  const noktalar = (liste, size, color, map = nokta) => new THREE.Points(
+    new THREE.BufferGeometry().setFromPoints(liste),
+    new THREE.PointsMaterial({ size, color, map, transparent:true, depthWrite:false }));
+
+  /* Bulutlar */
+  const puflar = [];
+  for (let i = 0; i < 26; i++) {
+    const alt = i < 17;
+    const m = new THREE.Vector3(r(-15, 15), alt ? r(-5.4, -3.4) : r(10, 12.5), r(-13, alt ? 1 : -4)), s = r(.7, 1.3);
+    for (let k = 0; k < 7; k++) puflar.push([m.x + (k - 3) * .8 * s, m.y + r(-.15, .3), m.z + r(-.6, .6), s * (1.25 - Math.abs(k - 3) * .24)]);
+  }
+  const bulutlar = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshLambertMaterial({ color:0xffffff }), puflar.length);
+  puflar.forEach(([x, y, z, s], i) => bulutlar.setMatrixAt(i, new THREE.Matrix4().makeScale(s, s * .8, s).setPosition(x, y, z)));
+  scene.add(bulutlar);
+
+  /* Uçak: burnu +Z yönünde */
+  const ucak = new THREE.Group();
+  const beyaz = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.45 });
+  const lacivert = new THREE.MeshStandardMaterial({ color:0x1d3f9a, roughness:.5 });
+  const kehribar = new THREE.MeshStandardMaterial({ color:0xffb63d, roughness:.5 });
+  const ekle = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); ucak.add(m); return m; };
+  const profil = [[0,-2.3],[.12,-2.2],[.3,-1.3],[.38,-.6],[.38,1.3],[.32,1.75],[.18,2.05],[0,2.16]].map(([a, b]) => new THREE.Vector2(a, b));
+  ekle(new THREE.LatheGeometry(profil, 28).rotateX(Math.PI / 2), beyaz);
+  const kanat = (nk, kalin) => {
+    const s = new THREE.Shape(); nk.forEach(([a, b], i) => i ? s.lineTo(a, b) : s.moveTo(a, b));
+    return new THREE.ExtrudeGeometry(s, { depth:kalin, bevelEnabled:false });
+  };
+  // Şekil (x, ileri) düzleminde çizilir, sonra yatay düzleme yatırılır.
+  ekle(kanat([[0,.75],[2.7,-.6],[2.7,-.95],[0,-.4],[-2.7,-.95],[-2.7,-.6]], .07).rotateX(Math.PI / 2), beyaz, 0, -.08, 0);
+  ekle(kanat([[0,-1.55],[.95,-2.1],[.95,-2.32],[0,-2.1],[-.95,-2.32],[-.95,-2.1]], .05).rotateX(Math.PI / 2), beyaz, 0, .1, 0);
+  ekle(kanat([[1.35,.2],[2.05,1.15],[2.35,1.15],[2.15,.1]], .07).rotateY(Math.PI / 2), kehribar, -.035, 0, 0);
+  for (const x of [-1.05, 1.05]) ekle(new THREE.CylinderGeometry(.17, .14, .7, 18).rotateX(Math.PI / 2), lacivert, x, -.28, .2);
+  ekle(new THREE.SphereGeometry(.2, 18, 10).scale(1, .55, 1), lacivert, 0, .23, 1.62);
+  scene.add(ucak);
+
+  /* Dünya */
+  const KARA = '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007f800ffc0000000000000000000000000000000000017ff3fffffe00000000000004000000000000000000061df0ffffff0000f8000000003c000000000000000030027c3ffffff80002000000000060000000000000000038afc007ffff00000000030007ffc001d80000000000e88b7b003fffe000000000c003ffffec00000080180009fc33fc00fffa00000300041dff000010037fe00fe04018da270ff0007ffffe00fff1200000000000201f0000000000783e007fffff800140020000000000000ce0000000002e07f03fe1fff06140000000000000000000fffffffff8034078000003e7fffffffffffffffffff01fdffffffe01e0038000007e7ffffffffffffffff2f0007807ffffe01e4000000007e3ffffffffffffff82200001001fffff80fe000000182c7fffffffffffffe00f000080007fffff9ff8000003820ffffffffffffffc00e000000007fffff9ffc000006cfffffffffffffffffc08000000003ffffffffc000000dfffffffffffffffff4000000000017ffffff460000007fffffffffffffffff400000000000fffffffc10000007ffffffffffffffffe400000000000fffffff600000007f7f97cffffffffffc000000000000ffffffe00000007f19f03cffffffffff8c00000000000ffffffc00000003c26f7fe7ffffffffe0800000000000ffffff000000007c02dffe7fffffff8408000000000007fffff0000000018740ffe7fffffffe630000000000003fffff000000001fe022ffffffffffc4f0000000000001ffffc000000003ff000ffffffffffc180000000000000ffff8000000007ffef7ffffffffffe0000000000000003fc04000000007ffffffdffffffffe0000000000000005f80400000001fffffefe7fffffffc0000000000000002f80000000001fffffe7f41ffffffc0000000000000000780c00000003ffffff7ff07fffff20000000000000000786100000007ffffffbfe07fcff0000000000000000003cc020000003ffffff9fe03f07e8000000000000000000fc000000003ffffff9f801e07f02000000000000000000f000000007ffffffde001c01f020000000000000000003000000003ffffffe8001c01f8200000000000000000010f0000003fffffff3000c013008000000000000000000aff000001fffffffe000a0120000000000000000000001ff800000fffffffe00020000080000000000000000001fff00000687ffffc000002c1800000000000000000001fff80000001ffff800000143800000000000000000003fff80000001ffff000000187a00000000000000000003fffe0000003fffe0000000c7818000000000000000003ffffc000001fffc00000006762b800000000000000007fffff000000fffc000000020101e00000000000000003fffff800000fffc00000001c001f08000000000000001fffff000000fffc000000000880d02000000000000001ffffe0000007ffc000000000000000000000000000000ffffe000000fffc20000000001c400000000000000000ffffe000000fffc2000000000fc6004000000000000003fffc000000fff8e000000001fe6000000000000000001fffc000000fff0e000000001ffe000000000000000001fffc0000007ff0c00000000ffff808000000000000001fff00000007ff0c00000001ffff800000000000000001ffc00000007fe0800000001ffffc00000000000000001ffc00000003fc0000000001ffffe00000000000000003ff800000003fc0000000001ffffe00000000000000003ff800000001f80000000000ffffe00000000000000003ff000000001f00000000000f07fc00000000000000003f8000000000000000000000801f800800000000000007fc000000000000000000000000f800400000000000007e00000000000000000000000000000600000000000007a00000000000000000000000003000c00000000000003c0000000000000000000000000100180000000000000780000000000000000000000000000300000000000000780000000000000000000000000000000000000000000f00000000000000000800000000000000000000000000e000000000000000000000000000000000000000000007000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000c00000000000001e00020ff9ffe000000000000000000c0000000000013fff87fffffffff00000000000000003e00000001ffffffff3fffffffffffc000000000038400f000001ffffffffffffffffffffffe000000ffff4ffffc000007ffffffffffffffffffffff800001ffffffffe000001ffffffffffffffffffffffff00004fffffffffe00070fffffffffffffffffffffffff000000fffffffffe0080ffffffffffffffffffffffffc000007fffffffffffffffffffffffffffffffffffffff80007fc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'; // 2 derecelik kara maskesi (Natural Earth), satır başına 45 hex hane
+  const konum = (enlem, boylam, R = 1) => {
+    const f = enlem * Math.PI / 180, l = boylam * Math.PI / 180;
+    return new THREE.Vector3(Math.cos(f) * Math.sin(l), Math.sin(f), Math.cos(f) * Math.cos(l)).multiplyScalar(R);
+  };
+  const RD = 3, dunya = new THREE.Group();
+  dunya.add(new THREE.Mesh(new THREE.SphereGeometry(RD * .99, 64, 48), new THREE.MeshLambertMaterial({ color:0x23479f })));
+  const kara = [];
+  for (let s = 0; s < 90; s++) {
+    const enlem = 89 - s * 2, adim = Math.max(1, Math.round(1 / Math.cos(enlem * Math.PI / 180)));
+    for (let k = 0; k < 180; k += adim)
+      if (parseInt(KARA[s * 45 + (k >> 2)], 16) & (8 >> (k & 3))) kara.push(konum(enlem, k * 2 - 179, RD));
+  }
+  dunya.add(noktalar(kara, .085, 0xbfdcff));
+  const IST = [41.3, 28.7];
+  const rota = (varis) => {
+    const a = konum(...IST), b = konum(...varis), aci = a.angleTo(b);
+    const nk = Array.from({ length:49 }, (_, i) => {
+      const t = i / 48;
+      return a.clone().multiplyScalar(Math.sin((1 - t) * aci)).add(b.clone().multiplyScalar(Math.sin(t * aci)))
+        .divideScalar(Math.sin(aci)).multiplyScalar(RD * (1.004 + Math.sin(Math.PI * t) * aci * .16));
+    });
+    const egri = new THREE.CatmullRomCurve3(nk);
+    dunya.add(new THREE.Mesh(new THREE.TubeGeometry(egri, 80, .014, 6), new THREE.MeshBasicMaterial({ color:0xffc35c })));
+    return egri;
+  };
+  const varislar = [[40.6,-73.8],[51.5,-.5],[50.1,14.3],[-33.9,18.6],[64.1,-21.9]];
+  const [ucusRotasi] = varislar.map(rota);
+  dunya.add(noktalar([IST, ...varislar].map(v => konum(...v, RD * 1.012)), .2, 0xffc35c));
+  scene.add(dunya);
+
+  /* Orion: yıldızların gökyüzündeki yaklaşık dizilişi, ortada çekirdek */
+  const orion = new THREE.Group();
+  const Y = { betelgeuse:[-1.35,2.1,.3], bellatrix:[1.15,1.75,-.2], meissa:[.05,2.85,-.4], alnitak:[-.55,-.22,.1],
+    alnilam:[0,0,0], mintaka:[.52,.24,-.1], saiph:[-.95,-2.3,-.3], rigel:[1.45,-2.05,.4] };
+  const yv = Object.fromEntries(Object.entries(Y).map(([k, v]) => [k, new THREE.Vector3(...v)]));
+  const baglar = 'meissa-betelgeuse meissa-bellatrix betelgeuse-bellatrix betelgeuse-alnitak bellatrix-mintaka alnitak-alnilam alnilam-mintaka alnitak-saiph mintaka-rigel saiph-rigel'.split(' ');
+  orion.add(new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(baglar.flatMap(b => b.split('-').map(k => yv[k]))),
+    new THREE.LineBasicMaterial({ color:0x9db8ff, transparent:true, opacity:.6 })));
+  const isik = (v, boy, renk) => {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:parilti, color:renk, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+    s.position.copy(v); s.scale.setScalar(boy); orion.add(s); return s;
+  };
+  for (const k in yv) if (k !== 'alnilam') isik(yv[k], k === 'rigel' || k === 'betelgeuse' ? 1.15 : .75, k === 'betelgeuse' ? 0xffa45c : 0xcfe0ff);
+  const hale = isik(yv.alnilam, 2.6, 0x6f95ff);
+  const cekirdek = new THREE.Mesh(new THREE.IcosahedronGeometry(.36, 0),
+    new THREE.MeshStandardMaterial({ color:0xbcd0ff, emissive:0x4b74ff, emissiveIntensity:.7, flatShading:true }));
+  orion.add(cekirdek);
+  scene.add(orion);
+
+  /* Yıldızlar */
+  const yildizlar = noktalar(Array.from({ length:900 }, () => new THREE.Vector3(r(-45, 45), r(18, 92), r(-45, -12))), .13, 0xffffff);
+  scene.add(yildizlar);
+
+  /* Yerleşim ve kamera: her bölümün bir durağı var */
+  const bolumler = [...document.querySelectorAll('section')];
+  let duraklar = [], dikey = false;
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function yerlestir() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; dikey = w / h < .8; camera.updateProjectionMatrix();
+    dunya.position.set(dikey ? 0 : 3.1, 28, 0);
+    orion.position.set(dikey ? 0 : -3.1, 56, 0);
+    duraklar = dikey
+      ? [V(0, -1.4, 15), V(0, 24.9, 17.5), V(0, 53.4, 15), V(0, 52.2, 19)]
+      : [V(0, 0, 12), V(0, 28, 11), V(0, 56, 11), V(-8, 56, 16)];
+  }
+  addEventListener('resize', yerlestir); yerlestir();
+
+  function ilerleme() {
+    const orta = innerHeight / 2, m = bolumler.map(b => { const k = b.getBoundingClientRect(); return k.top + k.height / 2; });
+    if (m[0] <= orta) for (let i = 0; i < m.length - 1; i++) if (m[i + 1] > orta) return i + (orta - m[i]) / (m[i + 1] - m[i]);
+    return m[0] > orta ? 0 : m.length - 1;
+  }
+
+  const yardimci = new THREE.Object3D(), yukari = new THREE.Vector3(), hedef = new THREE.Vector3();
+  let p = ilerleme(), once = performance.now();
+  renderer.setAnimationLoop(simdi => {
+    const dt = Math.min((simdi - once) / 1000, .1); once = simdi;
+    const t = sakin ? 6 : simdi / 1000;
+    p = sakin ? ilerleme() : THREE.MathUtils.damp(p, ilerleme(), 5, dt);
+    const i = Math.min(Math.floor(p), duraklar.length - 2);
+    camera.position.lerpVectors(duraklar[i], duraklar[i + 1], THREE.MathUtils.smootherstep(p - i, 0, 1));
+
+    dunya.rotation.set(.5, -.05 + Math.sin(t * .12) * .16, 0);
+    dunya.updateMatrixWorld();
+
+    // Tek uçak: girişte bulutların üstünde, kaydırdıkça İstanbul'dan kalkan rotaya oturur.
+    const u = .06 + (t * .035 % 1) * .88;
+    yardimci.position.copy(dunya.localToWorld(ucusRotasi.getPointAt(u)));
+    yukari.copy(yardimci.position).sub(dunya.position).normalize();
+    yardimci.up.copy(yukari);
+    yardimci.lookAt(dunya.localToWorld(hedef.copy(ucusRotasi.getPointAt(u + .02))));
+    const k = THREE.MathUtils.smootherstep(p, .1, .9);
+    ucak.position.set(dikey ? 0 : 3.3, (dikey ? 1.5 : .3) + Math.sin(t * .8) * .14, 0).lerp(yardimci.position, k);
+    ucak.rotation.set(-.2, -.95, .2 + Math.sin(t * .6) * .05);
+    ucak.quaternion.slerp(yardimci.quaternion, k);
+    ucak.scale.setScalar(THREE.MathUtils.lerp(dikey ? .85 : 1.15, .13, k));
+
+    orion.rotation.y = Math.sin(t * .2) * .3;
+    cekirdek.rotation.set(t * .3, t * .45, 0);
+    hale.scale.setScalar(2.6 + Math.sin(t * 1.6) * .25);
+    yildizlar.material.opacity = THREE.MathUtils.smoothstep(p, .7, 1.7);
+    renderer.render(scene, camera);
+  });
+}
+</script>
+</body>
+</html>
